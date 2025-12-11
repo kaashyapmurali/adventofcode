@@ -25,10 +25,10 @@ def get_product_part1(filename):
             pairwise_distances.append((distance(data[i], data[j]), i, j))
     pairwise_distances.sort(key = lambda x: x[0])
     
-    circuit_number = [-i for i in range(n_points)] # point i index -> circuit number
+    circuit_number = [i for i in range(n_points)] # point i index -> circuit number (initialized with i)
     search_point = {} # {circuit_number -> [index i of point with that circuit number]}
     for c in range(n_points):
-        search_point[-c] = [c]
+        search_point[c] = [c] # circuit_number i (initialized) will contain index i
 
     for _, p1, p2 in pairwise_distances[:iterations]:
         if circuit_number[p1] == circuit_number[p2]:
