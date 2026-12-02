@@ -1,13 +1,17 @@
+from pathlib import Path
+
+CURR_DIR = Path(__file__).parent
+
 def read_data(filename, part=1):
     numbers = []
     if part == 1:
-        with open(filename, 'r') as file:
+        with open(CURR_DIR / filename, 'r') as file:
             for line in file:
                 text_value = line.strip().split()
                 numbers.append(text_value)
         operations = numbers[-1].copy()
     elif part == 2:
-        with open(filename, 'r') as file:
+        with open(CURR_DIR / filename, 'r') as file:
             for line in file:
                 text_value = line.strip('\n')
                 numbers.append(text_value)

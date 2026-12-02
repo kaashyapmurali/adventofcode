@@ -1,8 +1,11 @@
 import re
+from pathlib import Path
+
+CURR_DIR = Path(__file__).parent
 
 def read_data(file_name):
     programs = []
-    with open(file_name, 'r') as file:
+    with open(CURR_DIR / file_name, 'r') as file:
         for line in file:
             text_value = line.strip()
             programs.append(text_value)

@@ -1,8 +1,11 @@
 import re
+from pathlib import Path
+
+CURR_DIR = Path(__file__).parent
 
 def read_data(filename):
     data = []
-    with open(filename, 'r') as file:
+    with open(CURR_DIR / filename, 'r') as file:
         for line in file:
             text_value = line.strip().split(',')
             for t in text_value:

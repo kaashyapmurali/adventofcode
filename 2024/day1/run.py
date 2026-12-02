@@ -1,8 +1,11 @@
 from collections import Counter
+from pathlib import Path
+
+CURR_DIR = Path(__file__).parent
 
 def read_data(file_name):
     A, B = [], []
-    with open(file_name, 'r') as file:
+    with open(CURR_DIR / file_name, 'r') as file:
         for line in file:
             entries = line.strip().split()
             A.append(int(entries[0]))

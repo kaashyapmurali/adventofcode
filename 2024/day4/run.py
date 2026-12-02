@@ -1,6 +1,10 @@
+from pathlib import Path
+
+CURR_DIR = Path(__file__).parent
+
 def read_data(file_name):
     data = []
-    with open(file_name, 'r') as file:
+    with open(CURR_DIR / file_name, 'r') as file:
         for line in file:
             text_value = [i for i in line.strip()]
             data.append(text_value)

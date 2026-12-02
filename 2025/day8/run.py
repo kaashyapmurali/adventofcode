@@ -1,9 +1,12 @@
 import heapq
 from collections import Counter
+from pathlib import Path
+
+CURR_DIR = Path(__file__).parent
 
 def read_data(filename):
     xyz = []
-    with open(filename, 'r') as file:
+    with open(CURR_DIR / filename, 'r') as file:
         for line in file:
             text_value = line.strip().split(',')
             xyz.append([int(i) for i in text_value])
